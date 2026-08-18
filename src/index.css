@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #17191c;
+  background: #f1f0ec;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; text-decoration: none; }
+
+.site-shell { overflow: hidden; }
+.container { width: min(1160px, calc(100% - 64px)); margin: 0 auto; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+.brand { display: block; width: 176px; line-height: 0; }
+.brand img { display: block; width: 100%; height: auto; max-width: none; }
+.nav-link { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; transition: opacity .2s ease; }
+.nav-link:hover { opacity: .55; }
+
+.hero { min-height: 680px; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; padding: 72px 0 105px; }
+.eyebrow { margin: 0 0 22px; color: #697078; font: 500 11px/1.4 'DM Mono', monospace; letter-spacing: .16em; text-transform: uppercase; }
+h1 { max-width: 620px; margin: 0; font-size: clamp(56px, 7.8vw, 108px); font-weight: 600; letter-spacing: -.075em; line-height: .91; }
+h1 span { color: #d71f2b; }
+.hero-text { max-width: 365px; margin: 34px 0 34px; color: #5c6268; font-size: 17px; line-height: 1.55; }
+.primary-button { display: inline-flex; align-items: center; gap: 18px; padding: 16px 20px; color: #f8f7f3; background: #17191c; font-size: 14px; font-weight: 600; transition: transform .2s ease, background .2s ease; }
+.primary-button:hover { background: #d71f2b; transform: translateY(-3px); }
+
+.hero-art { position: relative; display: flex; align-items: center; justify-content: center; min-height: 360px; }
+.hero-art img { position: relative; z-index: 1; width: min(680px, 100%); height: auto; mix-blend-mode: multiply; filter: saturate(1.04); animation: float 7s ease-in-out infinite; }
+.art-glow { position: absolute; width: 68%; height: 70%; border-radius: 50%; background: #deddd8; filter: blur(25px); }
+.art-label { position: absolute; right: 0; bottom: 20px; z-index: 2; color: #697078; font: 500 11px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+.details { display: grid; grid-template-columns: .85fr 1fr; gap: 110px; padding: 95px 0 112px; border-top: 1px solid #d1d0cb; }
+h2 { margin: 0; font-size: clamp(36px, 4vw, 58px); font-weight: 600; letter-spacing: -.06em; line-height: .98; }
+.detail-content > p { max-width: 450px; margin: 4px 0 48px; color: #5c6268; font-size: 18px; line-height: 1.55; }
+.detail-list { display: flex; gap: 56px; }
+.detail-item { display: flex; align-items: flex-start; gap: 14px; }
+.detail-item svg { color: #d71f2b; margin-top: 2px; }
+.detail-item div { display: grid; gap: 5px; }
+.detail-item span { color: #697078; font: 500 10px 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.detail-item strong { font-size: 15px; font-weight: 600; }
+.footer { display: flex; justify-content: space-between; padding: 24px 0 32px; border-top: 1px solid #d1d0cb; color: #697078; font: 500 10px 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+
+@media (max-width: 720px) {
+  .container { width: min(100% - 40px, 560px); }
+  .nav { padding: 22px 0; }
+  .nav-link { font-size: 12px; }
+  .hero { min-height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 54px; padding: 74px 0 86px; }
+  h1 { font-size: clamp(58px, 17vw, 90px); }
+  .hero-text { font-size: 16px; }
+  .hero-art { min-height: 210px; }
+  .hero-art img { width: 112%; max-width: none; margin-left: -6%; }
+  .art-label { right: -3px; bottom: 0; }
+  .details { display: block; padding: 66px 0 78px; }
+  .detail-content > p { margin: 30px 0 38px; font-size: 16px; }
+  .detail-list { gap: 28px; }
+  .footer { gap: 20px; align-items: flex-start; flex-direction: column; }
+}
